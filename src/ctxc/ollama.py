@@ -35,7 +35,6 @@ def chat(
         "stream": False,
         "options": {"temperature": 0, "seed": 0, "num_ctx": num_ctx, "num_predict": num_predict},
     }
-    # Ollama unloads the model after a CUDA OOM and serves the next request fine.
     for k in range(tries):
         try:
             return _post("/api/chat", body)["message"]["content"].strip()
